@@ -1,0 +1,209 @@
+:root {
+  --magnet-admin-good: #1f7a3d;
+  --magnet-admin-bad: #c0392b;
+}
+
+[data-theme^='dark'] {
+  --magnet-admin-good: #6fcf8e;
+  --magnet-admin-bad: #ff8a7a;
+}
+
+.tryhackx-magnet-link-Page {
+  .SettingsSection {
+    --settings-section-body-max-width: none;
+    align-content: start;
+    max-width: 720px;
+  }
+
+  [id$='-section-magnets'] {
+    max-width: none;
+  }
+
+  .Select {
+    max-width: 100%;
+  }
+}
+
+.MagnetLinkAdmin-group {
+  width: 100%;
+}
+
+@media (min-width: 1500px) {
+  .tryhackx-magnet-link-Page .AdminPage-settingsForm--sectioned > .Form-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 64px;
+
+    .SettingsSection {
+      padding-top: 24px;
+      border-top: 1px solid var(--control-bg);
+    }
+
+    [id$='-section-magnets'],
+    > .Form-controls {
+      grid-column: ~'1 / -1';
+    }
+
+    .SettingsSection:not([id$='-section-magnets']) {
+      max-width: 860px;
+    }
+  }
+}
+
+.MagnetLinkAdmin {
+  &-depends {
+    transition: opacity 0.2s ease;
+
+    &[inert] {
+      opacity: 0.45;
+    }
+
+    .Form-group {
+      margin: 0;
+    }
+  }
+
+  &-good .icon {
+    color: var(--magnet-admin-good);
+  }
+
+  &-bad,
+  &-bad .icon {
+    color: var(--magnet-admin-bad);
+  }
+
+  &-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 8px 0;
+
+    .FormControl {
+      flex: 1 1 260px;
+      width: auto;
+      max-width: none;
+    }
+
+    .Select {
+      flex: 0 1 auto;
+
+      .FormControl {
+        width: 100%;
+      }
+    }
+  }
+
+  &-list {
+    margin: 6px 0;
+    padding-inline-start: 18px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  &-steps {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    overflow-wrap: anywhere;
+
+    li {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      border-top: 1px solid var(--control-bg);
+      color: var(--text-color);
+    }
+
+    .icon {
+      margin-top: 4px;
+    }
+
+    .helpText {
+      margin: 0;
+    }
+  }
+
+  &-table {
+    overflow-x: auto;
+    transition: opacity 0.2s ease;
+
+    &--loading {
+      opacity: 0.5;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--control-bg);
+      text-align: start;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted-color);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    td:first-child {
+      width: 60%;
+      overflow-wrap: anywhere;
+    }
+
+    .MagnetLinkAdmin-number {
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .helpText {
+      margin: 0;
+    }
+  }
+
+  &-name {
+    font-weight: 600;
+  }
+
+  &-support {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 767px) {
+  .MagnetLinkAdmin-table {
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: block;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--control-bg);
+    }
+
+    td {
+      display: inline-flex;
+      gap: 5px;
+      margin-inline-end: 14px;
+      padding: 2px 0;
+      border: 0;
+
+      &:first-child {
+        display: block;
+        width: auto;
+      }
+
+      &[data-label]::before {
+        content: attr(data-label);
+        color: var(--muted-color);
+      }
+    }
+  }
+}
