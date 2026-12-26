@@ -1,0 +1,525 @@
+:root {
+  --magnet-main: #c0392b;
+  --magnet-seeds: #1e7e45;
+  --magnet-leeches: #c0392b;
+  --magnet-completed: #1f6fa5;
+  --magnet-clicks: #7d3c98;
+  --magnet-info: #7a6200;
+  --magnet-line: rgba(0, 0, 0, 0.1);
+  --magnet-bg: linear-gradient(135deg, rgba(26, 26, 46, 0.05) 0%, rgba(52, 152, 219, 0.05) 100%);
+}
+
+[data-theme^='dark'] {
+  --magnet-main: #e74c3c;
+  --magnet-seeds: #27ae60;
+  --magnet-leeches: #e74c3c;
+  --magnet-completed: #3498db;
+  --magnet-clicks: #b07cc6;
+  --magnet-info: #d4b106;
+  --magnet-line: rgba(255, 255, 255, 0.1);
+  --magnet-bg: linear-gradient(135deg, rgba(231, 76, 60, 0.1) 0%, rgba(52, 152, 219, 0.1) 100%);
+}
+
+.magnet-focus() {
+  &:focus-visible {
+    outline: 2px solid var(--magnet-completed);
+    outline-offset: 2px;
+  }
+}
+
+.MagnetLink {
+  display: inline-block;
+  width: 100%;
+  margin: 8px 0;
+
+  &-container {
+    padding: 12px 16px;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    border-radius: 8px;
+    background: var(--magnet-bg);
+    font-family: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: #e74c3c;
+        box-shadow: 0 2px 12px rgba(231, 76, 60, 0.15);
+      }
+    }
+  }
+
+  &-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: #e74c3c;
+    color: #fff;
+    font-size: 16px;
+  }
+
+  &-title {
+    display: contents;
+  }
+
+  a&-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    border-bottom: 0;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+    .magnet-focus();
+
+    &:hover {
+      text-decoration: none;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--magnet-main);
+      }
+    }
+  }
+
+  &-size,
+  &-clicks {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+
+    .icon {
+      font-size: 10px;
+    }
+  }
+
+  &-size {
+    background: rgba(52, 152, 219, 0.1);
+    color: var(--magnet-completed);
+  }
+
+  &-clicks {
+    background: rgba(155, 89, 182, 0.1);
+    color: var(--magnet-clicks);
+    transition: background 0.3s ease;
+
+    &--updated {
+      background: rgba(155, 89, 182, 0.2);
+      animation: MagnetLink-pulse 0.5s ease;
+    }
+  }
+
+  &-actions {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+  }
+
+  &-actions .Button,
+  &-rename.Button {
+    min-width: 0;
+    padding: 4px 8px;
+    border-bottom: 0;
+    color: var(--muted-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    .magnet-focus();
+
+    &:hover,
+    &:focus-visible {
+      color: var(--text-color);
+    }
+
+    &[aria-disabled='true'] {
+      cursor: default;
+      opacity: 0.4;
+    }
+
+    .icon {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .fa-check {
+      color: var(--magnet-seeds);
+    }
+  }
+
+  &-rename.Button .icon {
+    color: var(--magnet-completed);
+    font-size: 12px;
+  }
+
+  &-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--magnet-line);
+
+    &--waiting {
+      gap: 8px;
+      color: var(--muted-color);
+      font-size: 13px;
+    }
+  }
+
+  &-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+
+    .icon {
+      font-size: 12px;
+    }
+
+    span {
+      color: var(--muted-color);
+    }
+
+    strong {
+      font-weight: 700;
+    }
+  }
+
+  &-seeds {
+    .icon,
+    strong {
+      color: var(--magnet-seeds);
+    }
+  }
+
+  &-leeches {
+    .icon,
+    strong {
+      color: var(--magnet-leeches);
+    }
+  }
+
+  &-completed {
+    .icon,
+    strong {
+      color: var(--magnet-completed);
+    }
+  }
+
+  &-checked {
+    margin-inline-start: auto;
+    color: var(--muted-color);
+    font-size: 12px;
+
+    &--silent {
+      color: var(--magnet-info);
+    }
+
+    .icon {
+      margin-inline-end: 6px;
+      font-size: 11px;
+    }
+  }
+
+  &-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 6px 10px;
+    border: 1px solid rgba(241, 196, 15, 0.3);
+    border-radius: 6px;
+    background: rgba(241, 196, 15, 0.1);
+    color: var(--magnet-info);
+    font-size: 12px;
+
+    .icon {
+      font-size: 14px;
+    }
+  }
+
+  &-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &-text {
+    flex: 1;
+    color: var(--muted-color);
+  }
+
+  &-loading .MagnetLink-icon,
+  &-guest .MagnetLink-icon {
+    background: #7f8c8d;
+  }
+
+  &-loading .MagnetLink-text {
+    font-style: italic;
+  }
+
+  &-error .MagnetLink-text {
+    color: var(--magnet-main);
+  }
+
+  &-textButton.Button {
+    display: inline;
+    padding: 0;
+    color: var(--magnet-main);
+    font-size: inherit;
+    font-weight: 600;
+    .magnet-focus();
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &-placeholder {
+    display: block;
+    padding: 12px;
+    border: 1px dashed rgba(231, 76, 60, 0.4);
+    border-radius: 8px;
+    color: var(--muted-color);
+    text-align: center;
+  }
+
+  &[data-token=''] &-placeholder::after {
+    content: '. ' var(--magnet-preview);
+  }
+}
+
+.magnet-mobile-card() {
+  .MagnetLink-container {
+    padding: 10px 12px;
+  }
+
+  .MagnetLink-header {
+    gap: 6px 8px;
+
+    > .MagnetLink-icon {
+      order: 1;
+      margin-inline-end: auto;
+    }
+  }
+
+  .MagnetLink-size {
+    order: 2;
+  }
+
+  .MagnetLink-clicks {
+    order: 3;
+  }
+
+  .MagnetLink-actions {
+    order: 4;
+  }
+
+  .MagnetLink-title {
+    display: flex;
+    flex-basis: 100%;
+    order: 5;
+    align-items: center;
+    gap: 6px;
+  }
+
+  a.MagnetLink-name {
+    display: -webkit-box;
+    flex: 1 1 auto;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--magnet-name-max-lines, 3);
+  }
+
+  .MagnetLink-rename.Button {
+    flex: none;
+  }
+
+  .MagnetLink-stats {
+    justify-content: var(--magnet-stats-justify, space-between);
+    gap: 4px 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+
+    &--waiting {
+      justify-content: flex-start;
+      min-height: 50px;
+    }
+  }
+
+  .MagnetLink-stat {
+    gap: 4px;
+    font-size: ~'clamp(12px, 3.2vw, 13px)';
+  }
+
+  .MagnetLink-checked {
+    flex-basis: 100%;
+    text-align: end;
+  }
+}
+
+@media (max-width: 600px) {
+  .magnet-mobile-card();
+
+  .MagnetLink {
+    &-actions .Button,
+    &-rename.Button {
+      min-width: 40px;
+      min-height: 40px;
+    }
+
+    &-actions {
+      gap: 0;
+      margin: -4px -8px -4px 0;
+    }
+
+    &-rename.Button {
+      margin: -7px -8px -7px 0;
+    }
+
+    &-checkedWord {
+      display: none;
+    }
+  }
+}
+
+body.magnet-mobile-style {
+  .magnet-mobile-card();
+}
+
+@keyframes MagnetLink-pulse {
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.MagnetSeeders {
+  margin-inline-end: 4px;
+  color: var(--magnet-seeds);
+  font-weight: 600;
+
+  &--none {
+    color: var(--muted-color);
+    font-weight: normal;
+  }
+
+  .icon {
+    margin-inline-end: 3px;
+    font-size: 0.85em;
+  }
+}
+
+.CopyLinksModal textarea {
+  font-family: monospace;
+  overflow-wrap: anywhere;
+}
+
+.MagnetTooltip {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  min-width: 220px;
+  max-width: 400px;
+  padding: 12px;
+  border: 1px solid rgba(231, 76, 60, 0.35);
+  border-radius: 8px;
+  background: var(--body-bg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  font-size: 13px;
+  pointer-events: none;
+
+  &--visible {
+    display: block;
+    animation: MagnetTooltip-slideIn 0.2s ease;
+  }
+
+  &-content {
+    max-height: 60vh;
+    overflow: hidden;
+  }
+
+  &-item {
+    padding: 6px 0;
+
+    & + & {
+      border-top: 1px solid var(--magnet-line);
+    }
+  }
+
+  &-name {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+
+    span {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+  }
+
+  &-magnet-icon {
+    flex-shrink: 0;
+    margin-top: 0.25em;
+    color: var(--magnet-main);
+    font-size: 12px;
+  }
+
+  &-stats {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  &-seeds {
+    color: var(--magnet-seeds);
+  }
+
+  &-leeches {
+    color: var(--magnet-leeches);
+  }
+
+  &-completed {
+    color: var(--magnet-completed);
+  }
+
+  &-clicks {
+    color: var(--magnet-clicks);
+  }
+
+  &-info {
+    flex: 1;
+    color: var(--muted-color);
+  }
+}
+
+@keyframes MagnetTooltip-slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}

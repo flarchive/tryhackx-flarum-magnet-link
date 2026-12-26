@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+*.webp binary
+
+/.gitattributes export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/assets export-ignore
+/js/tests export-ignore
+/tests export-ignore
